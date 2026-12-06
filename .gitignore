@@ -1,0 +1,24 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+.venv-airflow/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Airflow
+airflow.cfg
+airflow.db
+logs/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
