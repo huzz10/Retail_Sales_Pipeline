@@ -1,17 +1,18 @@
 # Retail Sales ETL Pipeline
 
 Python + Pandas ETL that extracts retail sales CSV data, cleans it, loads a PostgreSQL star schema, supports incremental loads with data quality checks, and is scheduled with Apache Airflow 
+<img width="1414" height="768" alt="image" src="https://github.com/user-attachments/assets/4d86e3b7-fea5-4cf7-921f-0f41969e4f0b" />
 
 ## Tasks covered
 
 | # | Task | Location |
 |---|------|----------|
-| 2 | Extract data using Python | `etl/extract.py` |
-| 3 | Clean missing values, duplicates, inconsistent records | `etl/transform.py` |
-| 4 | Load cleaned data into PostgreSQL | `etl/load.py` |
-| 5 | Star schema: Fact Sales, Dim Customer, Dim Product, Dim Date | `sql/star_schema.sql` |
-| 6 | Incremental loading + data quality checks | `etl/load.py`, `etl/quality.py` |
-| 7 | Schedule with Airflow (local) | `dags/retail_sales_etl_dag.py` |
+| 1 | Extract data using Python | `etl/extract.py` |
+| 2 | Clean missing values, duplicates, inconsistent records | `etl/transform.py` |
+| 3 | Load cleaned data into PostgreSQL | `etl/load.py` |
+| 4 | Star schema: Fact Sales, Dim Customer, Dim Product, Dim Date | `sql/star_schema.sql` |
+| 5 | Incremental loading + data quality checks | `etl/load.py`, `etl/quality.py` |
+| 6 | Schedule with Airflow (local) | `dags/retail_sales_etl_dag.py` |
 
 ## Star schema
 
@@ -54,7 +55,7 @@ CREATE USER retail WITH PASSWORD 'retail_pass';
 CREATE DATABASE retail_dw OWNER retail;
 ```
 
-## Run the pipeline (tasks 2–6)
+## Run the pipeline (tasks 2–5)
 
 ```powershell
 python -m etl.pipeline
@@ -62,7 +63,7 @@ python -m etl.pipeline
 python -m etl.pipeline --full-refresh
 ```
 
-## Schedule with Airflow (task 7, no Docker)
+## Schedule with Airflow (task 6)
 
 ```powershell
 .\scripts\start_airflow.ps1
